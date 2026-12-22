@@ -1,26 +1,132 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* Colors from the game's src/theme.ts: kingdomColors, then battleColors */
+@theme {
+  --color-night: #240a1f;
+  --color-dusk: #3a1230;
+  --color-plum: #5c3552;
+  --color-mist: #e9cfe0;
+  --color-gold: #ffd94a;
+  --color-gold-shadow: #c98c14;
+  --color-gold-ink: #3b1608;
+  --color-boss: #ff6b57;
+  --color-boss-dark: #a52e2a;
+  --color-boss-ink: #2b0a10;
+  --color-water: #8fd6e8;
+  --color-water-ink: #0d2f3a;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-sky: #14585f;
+  --color-sky-low: #58b8a6;
+  --color-ground: #0f3f45;
+  --color-ground-dark: #0a2b30;
+  --color-moon: #f7dc8b;
+  --color-ink: #14383c;
+  --color-key: #d9ebe8;
+  --color-teal: #1d6d70;
+  --color-hidden: #8aa3a6;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --color-tile-green: #24824a;
+  --color-tile-orange: #f4a261;
+  --color-tile-yellow: #f6e27a;
+  --color-tile-gray: #56656a;
+
+  --font-sans: var(--font-nunito), ui-rounded, system-ui, sans-serif;
+  --font-display: var(--font-lilita), var(--font-nunito), system-ui, sans-serif;
+
+  --shadow-card: 0 4px 8px rgb(0 0 0 / 0.35);
+
+  --animate-breathe: breathe 2.4s ease-in-out infinite alternate;
+  --animate-hit: hit 0.55s ease-out;
+  --animate-bite: bite 0.55s ease-out;
+  --animate-pop: pop 0.45s cubic-bezier(0.2, 1.6, 0.4, 1);
+  --animate-damage: damage 1s ease-out forwards;
+  --animate-shake: shake 0.42s ease-out;
+
+  @keyframes breathe {
+    to { transform: translateY(5px) scaleY(0.97); }
+  }
+  @keyframes hit {
+    20% { transform: translateX(16px) rotate(7deg); }
+    50% { transform: translateX(-12px) rotate(-5deg); }
+  }
+  @keyframes bite {
+    40% { transform: translateY(24px) scale(1.2); }
+  }
+  @keyframes pop {
+    from { transform: scale(1.4) rotate(-12deg); }
+  }
+  @keyframes damage {
+    0% { opacity: 0; transform: translateY(20px) scale(0.4); }
+    25% { opacity: 1; transform: translateY(0) scale(1.25); }
+    40%, 75% { opacity: 1; transform: translateY(-8px) scale(1); }
+    100% { opacity: 0; transform: translateY(-34px) scale(1); }
+  }
+  @keyframes shake {
+    15% { transform: translateX(-10px); }
+    35% { transform: translateX(9px); }
+    55% { transform: translateX(-6px); }
+    75% { transform: translateX(3px); }
   }
 }
 
+html {
+  scroll-behavior: smooth;
+  background: var(--color-night);
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-night);
+  color: #fff;
+}
+
+@layer components {
+  .title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+
+  /* the game's logo lettering: gold with a hard drop */
+  .title-gold {
+    color: var(--color-gold);
+    text-shadow: 0 0.07em 0 var(--color-gold-shadow);
+  }
+
+  /* the game's chunky buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 1rem;
+    border-bottom: 5px solid rgb(0 0 0 / 0.25);
+    padding-inline: 1.5rem;
+    font-family: var(--font-display);
+    cursor: pointer;
+    transition: transform 0.12s, filter 0.12s;
+  }
+  .btn:hover { filter: brightness(1.06); }
+  .btn:active { transform: translateY(2px); }
+  .btn:disabled { opacity: 0.5; cursor: default; }
+  .btn-gold { background: var(--color-gold); color: var(--color-gold-ink); border-bottom-color: var(--color-gold-shadow); }
+  .btn-boss { background: var(--color-boss); color: var(--color-boss-ink); border-bottom-color: var(--color-boss-dark); }
+
+  .link {
+    font-weight: 800;
+    color: var(--color-gold);
+    text-underline-offset: 4px;
+  }
+  .link:hover { text-decoration: underline; }
+}
+
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }

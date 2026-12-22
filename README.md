@@ -1,36 +1,30 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Boss Word website
 
-## Getting Started
+Marketing site for Boss Word (Next.js 16 + Tailwind 4), at https://bosswordgame.com. Every page is static; `/api/e` passes analytics events on to fiveam-api.
 
-First, run the development server:
-
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```sh
+npm run dev     # http://localhost:3000
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Environment
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Copy `.env.example` to `.env.local`, or set these in Vercel. The site builds without any of them.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable | What it does |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Domain for canonicals, the sitemap and OG tags (default `https://bosswordgame.com`) |
+| `FIVEAM_EVENTS_KEY` | Analytics. Boss Word's `events_key` from the `apps` table in fiveam-api's database. Off when empty |
+| `VISITOR_HASH_SECRET` | Any long random string (`openssl rand -hex 32`), used to count daily visitors without cookies |
 
-## Learn More
+Set the last two for Vercel's Production environment only, so previews and local runs send nothing.
 
-To learn more about Next.js, take a look at the following resources:
+## Notes
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Store links live in `src/lib/site.ts`. Colors come from the game's `src/theme.ts`; see `src/app/globals.css`.
+- Grumblegulp is the game's own drawing, copied into `src/components/Grumblegulp.tsx`.
+- The demo (`src/components/demo/BattleDemo.tsx`) is an Easy battle with the app's rules, minus coins and hints.
+- Screenshots in `public/screens` are the game's web build (production mode, 1.2.3) at 390×844 @3x.
+- When a page's content changes, update its date in `src/app/sitemap.ts`.
+- If the app starts collecting something new, update `src/app/privacy/page.tsx`.
+- Analytics events: `pageview`, `store_click` (`store`, `location`), `demo_started`, `demo_finished` (`won`, `clues`, `guesses`).
