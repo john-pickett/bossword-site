@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from 'react';
 
-import { track } from '@/lib/analytics';
+import { tagStoreLink, track } from '@/lib/analytics';
 import { STORES, type Store } from '@/lib/site';
 
 function AppleLogo() {
@@ -50,7 +50,10 @@ export function StoreButton({ store, location, dark = true }: { store: Store; lo
       href={STORES[store].url}
       target="_blank"
       rel="noopener"
-      onClick={() => track('store_click', { store, location })}
+      onClick={(e) => {
+        tagStoreLink(e.currentTarget);
+        track('store_click', { store, location });
+      }}
       className={`inline-flex h-14 min-w-44 items-center gap-3 rounded-xl border px-5 shadow-card transition-transform hover:-translate-y-0.5 active:translate-y-0 ${
         dark ? 'border-white/25 bg-black text-white' : 'border-black/10 bg-white text-black'
       }`}

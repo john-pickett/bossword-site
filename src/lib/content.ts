@@ -1,4 +1,4 @@
-// Copy follows the game repo (~/code/games/boss-word): regions and lines from src/data/bosses.ts,
+// Copy follows the game repo (~/code/boss-word/app): regions and lines from src/data/bosses.ts,
 // levels from src/utils/difficulty.ts, prices and payouts from src/utils/rewards.ts and difficulty.ts.
 
 export const LEVELS = [

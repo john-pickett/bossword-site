@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 
 import { usePreferredStore } from '@/components/StoreButtons';
-import { track } from '@/lib/analytics';
+import { tagStoreLink, track } from '@/lib/analytics';
 import { STORES } from '@/lib/site';
 
 // On phones, once the hero's buttons scroll away, keep one tap to the visitor's own store in reach.
@@ -29,7 +29,10 @@ export function StickyCta() {
         href={STORES[store].url}
         target="_blank"
         rel="noopener"
-        onClick={() => track('store_click', { store, location: 'sticky' })}
+        onClick={(e) => {
+          tagStoreLink(e.currentTarget);
+          track('store_click', { store, location: 'sticky' });
+        }}
         className="flex items-center justify-center gap-2 btn btn-gold py-3 text-lg"
       >
         Get Boss Word free on {store === 'apple' ? 'the App Store' : 'Google Play'}
