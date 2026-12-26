@@ -1,7 +1,7 @@
 type Props = Record<string, string | number | boolean | null>;
 
 // From any campaign link made in App Store Connect (the pt= number). Apple ignores campaign tags without it.
-const APPLE_PROVIDER_TOKEN = '';
+const APPLE_PROVIDER_TOKEN = '127918692';
 
 let lastPath: string | null = null;
 let source = 'direct';
